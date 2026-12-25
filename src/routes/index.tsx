@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight, BadgePercent, Bike, EyeOff, Globe, Hand, Landmark, Lock, Navigation, Package,
-  ParkingCircle, PhoneCall, Siren, Ticket, Wallet, Footprints,
+  ParkingCircle, PhoneCall, Siren, Ticket, Wallet, Footprints, Smartphone, Route as RouteIcon, CircleHelp, Euro,
 } from "lucide-react";
 
-import cargo from "@/assets/vion-cargo.jpg.asset.json";
-import hero from "@/assets/vion-hero.jpg.asset.json";
-import ranger from "@/assets/vion-ranger.jpg.asset.json";
+import cargo from "@/assets/vion-cargobike.jpg.asset.json";
+import hero from "@/assets/vion-hub.jpg.asset.json";
+import ranger from "@/assets/vion-community-ranger.jpg.asset.json";
 import { Ecosystem } from "@/components/site/Ecosystem";
+import { StoreBadges } from "@/components/site/StoreBadges";
 import { SectionHead, container, mailto } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
@@ -38,8 +39,14 @@ const appIcons = [BadgePercent, Ticket, Hand, Wallet, Navigation, PhoneCall];
 const safeIcons = [EyeOff, Siren, Globe];
 
 function Index() {
-  const { t, f } = useT();
+  const { t, f, m } = useT();
   const h = t.home;
+  const tiles = [
+    { to: "/how-it-works", label: t.nav.how, Icon: RouteIcon },
+    { to: "/pricing", label: t.nav.pricing, Icon: Euro },
+    { to: "/app", label: "VION Maps", Icon: Smartphone },
+    { to: "/help", label: m.nav.help, Icon: CircleHelp },
+  ] as const;
   return (
     <>
       <section className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
@@ -70,6 +77,22 @@ function Index() {
           className="aspect-[4/5] max-h-[640px] w-full rounded-[2rem] object-cover"
         />
       </section>
+
+      <nav className={`${container} grid grid-cols-2 gap-3 pb-14 lg:grid-cols-4`}>
+        {tiles.map(({ to, label, Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-brand sm:p-5"
+          >
+            <span className="grid size-11 place-items-center rounded-xl bg-accent">
+              <Icon className="size-5" />
+            </span>
+            <span className="truncate font-display font-semibold">{label}</span>
+            <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        ))}
+      </nav>
 
       <section className="border-y bg-card">
         <dl className={`${container} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
@@ -136,7 +159,10 @@ function Index() {
       </section>
 
       <section className={`${container} py-20 sm:py-24`}>
-        <SectionHead title={h.appTitle} lead={h.appLead} />
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <SectionHead title={h.appTitle} lead={h.appLead} />
+          <StoreBadges />
+        </div>
         <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {h.appFeatures.map((a, i) => {
             const Icon = appIcons[i] ?? Navigation;

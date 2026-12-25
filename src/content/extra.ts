@@ -6,7 +6,7 @@ export type Extra = {
   applePrefix: string; googlePrefix: string; follow: string;
   ecoTitle: string; ecoLead: string; ecoNote: string;
   statuses: Record<EcoStatus, string>;
-  groups: { level: string; items: { name: string; d: string; status: EcoStatus }[] }[];
+  groups: { level: string; items: { name: string; d: string; status: EcoStatus; logo?: "innkr" | "trackap" | "here" }[] }[];
 };
 
 export const extra: Record<Lang, Extra> = {
@@ -31,8 +31,9 @@ export const extra: Record<Lang, Extra> = {
         { name: "Wero", d: "Het Europese betaalsysteem voor alle kleine betalingen.", status: "planned" },
       ] },
       { level: "Technologie", items: [
-        { name: "INNKR", d: "Motor, aandrijving en batterijbeheer.", status: "partner" },
-        { name: "Trackap", d: "De slimme beveiligingsmodule in elke fiets.", status: "partner" },
+        { logo: "innkr", name: "INNKR", d: "Motor, aandrijving en batterijbeheer.", status: "partner" },
+        { logo: "trackap", name: "Trackap", d: "De slimme beveiligingsmodule in elke fiets.", status: "partner" },
+        { logo: "here", name: "HERE", d: "Kaart- en locatietechnologie.", status: "partner" },
       ] },
     ],
   },
@@ -57,8 +58,9 @@ export const extra: Record<Lang, Extra> = {
         { name: "Wero", d: "Le système de paiement européen pour tous les petits paiements.", status: "planned" },
       ] },
       { level: "Technologie", items: [
-        { name: "INNKR", d: "Moteur, transmission et gestion de la batterie.", status: "partner" },
-        { name: "Trackap", d: "Le module de sécurité intelligent de chaque vélo.", status: "partner" },
+        { logo: "innkr", name: "INNKR", d: "Moteur, transmission et gestion de la batterie.", status: "partner" },
+        { logo: "trackap", name: "Trackap", d: "Le module de sécurité intelligent de chaque vélo.", status: "partner" },
+        { logo: "here", name: "HERE", d: "Technologie de cartographie et de localisation.", status: "partner" },
       ] },
     ],
   },
@@ -83,8 +85,9 @@ export const extra: Record<Lang, Extra> = {
         { name: "Wero", d: "The European payment system for all small payments.", status: "planned" },
       ] },
       { level: "Technology", items: [
-        { name: "INNKR", d: "Motor, drivetrain and battery management.", status: "partner" },
-        { name: "Trackap", d: "The smart security module in every bike.", status: "partner" },
+        { logo: "innkr", name: "INNKR", d: "Motor, drivetrain and battery management.", status: "partner" },
+        { logo: "trackap", name: "Trackap", d: "The smart security module in every bike.", status: "partner" },
+        { logo: "here", name: "HERE", d: "Mapping and location technology.", status: "partner" },
       ] },
     ],
   },

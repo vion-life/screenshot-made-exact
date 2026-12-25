@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import rangerImg from "@/assets/vion-ranger.jpg.asset.json";
+import rangerImg from "@/assets/vion-community-ranger.jpg.asset.json";
 import { Numbered, PageHero, SectionHead, container, mailto } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { RANGER_FEE_EUR, formatEuro } from "@/lib/fees";

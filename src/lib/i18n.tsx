@@ -2,9 +2,10 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 import { en } from "@/content/en";
 import { extra } from "@/content/extra";
+import { more } from "@/content/more";
 import { fr } from "@/content/fr";
 import { nl, type Dict } from "@/content/nl";
-import { CARD_SERVICE_FEE_EUR, RANGER_FEE_EUR, WERO_FEE_EUR, formatEuro } from "@/lib/fees";
+import { CARD_SERVICE_FEE_EUR, PROVISIONAL, RANGER_FEE_EUR, WERO_FEE_EUR, formatEuro } from "@/lib/fees";
 
 export type Lang = "nl" | "fr" | "en";
 export const LANGS: readonly Lang[] = ["nl", "fr", "en"];
@@ -50,7 +51,9 @@ export function useT() {
     ranger: formatEuro(RANGER_FEE_EUR, lang),
     card: formatEuro(CARD_SERVICE_FEE_EUR, lang),
     wero: formatEuro(WERO_FEE_EUR, lang),
+    ebikeDay: formatEuro(PROVISIONAL.ebikeDay, lang),
+    cargoDay: formatEuro(PROVISIONAL.cargoDay, lang),
   };
   const f = (text: string) => text.replace(/\{(\w+)\}/g, (match, key: string) => amounts[key] ?? match);
-  return { t: dicts[lang], x: extra[lang], f, lang };
+  return { t: dicts[lang], x: extra[lang], m: more[lang], f, lang };
 }

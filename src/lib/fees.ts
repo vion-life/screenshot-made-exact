@@ -14,3 +14,15 @@ export function formatEuro(amount: number, lang: "nl" | "fr" | "en"): string {
   const text = Number.isInteger(amount) && amount !== 0 ? String(amount) : amount.toFixed(2);
   return `€${lang === "en" ? text : text.replace(".", ",")}`;
 }
+
+// Provisional launch prices, set from Brussels market rates. Not final.
+export const PROVISIONAL = {
+  ebike: 1.5, // per started half hour
+  ebikeDay: 12,
+  cargo: 4, // per hour
+  cargoDay: 24,
+  pass: 9, // per month
+  social: 4.5, // per month
+  dock: 12, // per month
+} as const;
+export type PlanKey = "ebike" | "cargo" | "pass" | "social" | "dock";

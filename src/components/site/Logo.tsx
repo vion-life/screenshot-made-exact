@@ -1,17 +1,12 @@
-export function Logo({ className = "" }: { className?: string }) {
+import mark from "@/assets/vion-mark.png.asset.json";
+import word from "@/assets/vion-wordmark.png.asset.json";
+
+/** The VION logo from the brand file. onDark puts it on a white tile so the dark artwork stays visible. */
+export function Logo({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 48 44" className="h-8 w-auto" aria-hidden="true">
-        <path d="M1 3l13 4.5 10 25 10-25L47 3 29 42H19z" fill="currentColor" />
-        <path
-          d="M14.5 10l9.5 22 9.5-22"
-          fill="none"
-          stroke="var(--brand)"
-          strokeWidth="3.5"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="font-display text-xl font-semibold tracking-[0.18em]">VION</span>
+    <span className={`inline-flex items-center gap-2.5 ${onDark ? "rounded-xl bg-white px-3.5 py-2.5" : ""}`}>
+      <img src={mark.url} alt="" width={176} height={128} className="h-9 w-auto" />
+      <img src={word.url} alt="VION" width={184} height={51} className="h-5 w-auto" />
     </span>
   );
 }

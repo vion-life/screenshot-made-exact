@@ -1,6 +1,11 @@
+import here from "@/assets/partner-here.png.asset.json";
+import innkr from "@/assets/partner-innkr.png.asset.json";
+import trackap from "@/assets/partner-trackap.png.asset.json";
 import { useT } from "@/lib/i18n";
 
 import { SectionHead, container } from "./parts";
+
+const logos = { innkr: innkr.url, trackap: trackap.url, here: here.url };
 
 export function Ecosystem() {
   const { x } = useT();
@@ -17,6 +22,9 @@ export function Ecosystem() {
               <ul className="mt-5 space-y-6">
                 {group.items.map((item) => (
                   <li key={item.name}>
+                    {item.logo ? (
+                      <img src={logos[item.logo]} alt={item.name} loading="lazy" className="mb-2 h-9 w-auto rounded-md" />
+                    ) : null}
                     <p className="font-display text-lg font-semibold">{item.name}</p>
                     <p className="mt-1 text-sm text-muted-foreground">{item.d}</p>
                     <span

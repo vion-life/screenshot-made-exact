@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHero, SectionHead, container } from "@/components/site/parts";
-import { serviceFee, formatEuro } from "@/lib/fees";
+import { PROVISIONAL, formatEuro, serviceFee } from "@/lib/fees";
 import { useT } from "@/lib/i18n";
 
 export const Route = createFileRoute("/pricing")({
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 function Pricing() {
-  const { t, lang } = useT();
+  const { t, m, f, lang } = useT();
   const p = t.pricing;
   const methods = [
     { ...p.wero, fee: serviceFee("wero"), best: true },
@@ -30,6 +30,25 @@ function Pricing() {
       <PageHero title={p.title} lead={p.lead} />
 
       <section className={`${container} py-20`}>
+        <SectionHead title={m.provTitle} lead={m.provNote} />
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {m.plans.map((plan) => (
+            <article key={plan.key} className="rounded-3xl border bg-card p-7">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-xl font-semibold">{plan.name}</h3>
+                <span className="shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                  {m.provBadge}
+                </span>
+              </div>
+              <p className="mt-6 font-display text-5xl font-semibold">{formatEuro(PROVISIONAL[plan.key], lang)}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{plan.unit}</p>
+              <p className="mt-5 text-muted-foreground">{f(plan.d)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${container} pb-20`}>
         <SectionHead title={p.payTitle} />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {methods.map((m) => (
@@ -61,13 +80,6 @@ function Pricing() {
               <p className="mt-2 text-muted-foreground">{perk.d}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className={`${container} py-20`}>
-        <div className="rounded-3xl border border-dashed p-8 sm:p-10">
-          <h2 className="text-2xl font-semibold">{p.ratesTitle}</h2>
-          <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{p.ratesText}</p>
         </div>
       </section>
     </>

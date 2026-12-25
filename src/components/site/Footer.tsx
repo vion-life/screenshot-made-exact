@@ -19,13 +19,14 @@ function InstagramIcon() {
 }
 
 export function Footer() {
-  const { t, x } = useT();
+  const { t, x, m } = useT();
+  const labels = { ...t.nav, ...m.nav };
   const linkClass = "text-primary-foreground/75 transition-colors hover:text-primary-foreground";
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className={`${container} grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]`}>
         <div>
-          <Logo />
+          <Logo onDark />
           <p className="mt-5 max-w-xs text-primary-foreground/75">{t.footer.tagline}</p>
         </div>
         <div>
@@ -36,10 +37,15 @@ export function Footer() {
             {NAV.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className={linkClass}>
-                  {t.nav[item.key]}
+                  {labels[item.key]}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/about" className={linkClass}>
+                {t.nav.about}
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
