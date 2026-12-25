@@ -1,23 +1,204 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight, BadgePercent, Bike, EyeOff, Globe, Hand, Landmark, Lock, Navigation, Package,
+  ParkingCircle, PhoneCall, Siren, Ticket, Wallet, Footprints,
+} from "lucide-react";
+
+import cargo from "@/assets/vion-cargo.jpg.asset.json";
+import hero from "@/assets/vion-hero.jpg.asset.json";
+import ranger from "@/assets/vion-ranger.jpg.asset.json";
+import { Ecosystem } from "@/components/site/Ecosystem";
+import { SectionHead, container, mailto } from "@/components/site/parts";
+import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
+
+const title = "VION | De stad, weer in beweging";
+const description =
+  "E-bikes en bakfietsen in vaste hubs op de hoek van je straat. Deelfietsen tegen sociale tarieven, een vaste plek voor je eigen fiets en één app voor alles.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const wayIcons = [Bike, Lock, Package];
+const hubIcons = [ParkingCircle, Landmark, Footprints];
+const appIcons = [BadgePercent, Ticket, Hand, Wallet, Navigation, PhoneCall];
+const safeIcons = [EyeOff, Siren, Globe];
+
 function Index() {
+  const { t, f } = useT();
+  const h = t.home;
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className={`${container} grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]`}>
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium">
+            <span className="size-2 rounded-full bg-brand" />
+            {h.badge}
+          </span>
+          <h1 className="mt-6 text-5xl font-semibold leading-[1.05] sm:text-7xl">{h.title}</h1>
+          <p className="mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">{h.lead}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button asChild size="xl">
+              <Link to="/how-it-works">
+                {h.cta1} <ArrowRight />
+              </Link>
+            </Button>
+            <Button asChild size="xl" variant="outline">
+              <Link to="/rangers">{h.cta2}</Link>
+            </Button>
+          </div>
+        </div>
+        <img
+          src={hero.url}
+          alt={h.heroAlt}
+          width={1122}
+          height={1402}
+          fetchPriority="high"
+          className="aspect-[4/5] max-h-[640px] w-full rounded-[2rem] object-cover"
+        />
+      </section>
+
+      <section className="border-y bg-card">
+        <dl className={`${container} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
+          {h.stats.map((s) => (
+            <div key={s.l}>
+              <dt className="font-display text-3xl font-semibold sm:text-4xl">{f(s.v)}</dt>
+              <dd className="mt-1 text-sm text-muted-foreground">{s.l}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className={`${container} py-20 sm:py-24`}>
+        <SectionHead title={h.waysTitle} lead={h.waysLead} />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {h.ways.map((w, i) => {
+            const Icon = wayIcons[i] ?? Bike;
+            return (
+              <article key={w.t} className="flex flex-col rounded-3xl border bg-card p-7">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-accent">
+                    <Icon className="size-6" />
+                  </span>
+                  <span className="rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">{w.tag}</span>
+                </div>
+                <h3 className="mt-8 text-2xl font-semibold">{w.t}</h3>
+                <p className="mt-3 text-muted-foreground">{w.d}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-forest text-forest-foreground">
+        <div className={`${container} grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2`}>
+          <img
+            src={cargo.url}
+            alt={h.cargoAlt}
+            width={1536}
+            height={1024}
+            loading="lazy"
+            className="aspect-[3/2] w-full rounded-[2rem] object-cover"
+          />
+          <div>
+            <SectionHead title={h.hubTitle} lead={h.hubLead} light />
+            <ul className="mt-9 space-y-6">
+              {h.hubPoints.map((p, i) => {
+                const Icon = hubIcons[i] ?? Landmark;
+                return (
+                  <li key={p.t} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                    <span className="grid size-11 place-items-center rounded-xl bg-forest-foreground/10">
+                      <Icon className="size-5 text-brand" />
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold">{p.t}</h3>
+                      <p className="mt-1 opacity-75">{p.d}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className={`${container} py-20 sm:py-24`}>
+        <SectionHead title={h.appTitle} lead={h.appLead} />
+        <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {h.appFeatures.map((a, i) => {
+            const Icon = appIcons[i] ?? Navigation;
+            return (
+              <div key={a.t} className="border-t pt-6">
+                <Icon className="size-6" />
+                <h3 className="mt-4 text-lg font-semibold">{a.t}</h3>
+                <p className="mt-2 text-muted-foreground">{a.d}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-primary text-primary-foreground">
+        <div className={`${container} py-20 sm:py-24`}>
+          <SectionHead title={h.safeTitle} lead={h.safeLead} light />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {h.safe.map((s, i) => {
+              const Icon = safeIcons[i] ?? Globe;
+              return (
+                <div key={s.t} className="rounded-3xl border border-primary-foreground/15 p-7">
+                  <Icon className="size-6 text-brand" />
+                  <h3 className="mt-5 text-xl font-semibold">{s.t}</h3>
+                  <p className="mt-2 text-primary-foreground/70">{s.d}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${container} grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-2`}>
+        <div>
+          <SectionHead title={h.rangerTitle} lead={f(h.rangerLead)} />
+          <Button asChild size="xl" className="mt-8">
+            <Link to="/rangers">
+              {h.rangerCta} <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        <img
+          src={ranger.url}
+          alt={h.rangerAlt}
+          width={1536}
+          height={1024}
+          loading="lazy"
+          className="aspect-[3/2] w-full rounded-[2rem] object-cover"
+        />
+      </section>
+
+      <Ecosystem />
+
+      <section className={`${container} py-20 sm:py-24`}>
+        <div className="rounded-[2rem] bg-brand px-7 py-14 text-brand-foreground sm:px-14">
+          <h2 className="max-w-2xl text-3xl font-semibold sm:text-5xl">{h.ctaTitle}</h2>
+          <p className="mt-4 max-w-xl text-lg opacity-80">{h.ctaLead}</p>
+          <Button asChild size="xl" className="mt-8">
+            <a href={mailto(t.mailSubject)}>{t.nav.cta}</a>
+          </Button>
+        </div>
+      </section>
+    </>
   );
 }

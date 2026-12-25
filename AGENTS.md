@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy lives in `src/content/` (one dictionary per language, typed by `nl.ts`); components read it with `useT()`. Why: three languages stay in sync through the type.
+- The chosen language is client state saved in the browser; pages render Dutch first. Why: no per-language URLs were asked for.
+- Amounts come from `src/lib/fees.ts` and external links from `src/lib/links.ts`, never hard-coded in pages. Why: one place to change them.
