@@ -6,6 +6,8 @@ export type More = {
   provTitle: string; provBadge: string; provNote: string;
   plans: { key: PlanKey; name: string; unit: string; d: string }[];
   partnersStrip: string;
+  home: { stepsTitle: string; stepsLead: string; stepsLink: string; pricesLink: string; faqLink: string };
+  foot: { riders: string; partners: string };
 };
 
 export const more: Record<Lang, More> = {
@@ -21,6 +23,8 @@ export const more: Record<Lang, More> = {
       { key: "dock", name: "Eigen fiets, vaste dock", unit: "per maand", d: "Een gereserveerde, beveiligde plek met opladen in de hub in je buurt." },
     ],
     partnersStrip: "Gebouwd met",
+    home: { stepsTitle: "Zo werkt het", stepsLead: "Nemen, rijden, terugzetten. Meer is het niet.", stepsLink: "Alle stappen bekijken", pricesLink: "Alle tarieven bekijken", faqLink: "Alle vragen bekijken" },
+    foot: { riders: "Voor fietsers", partners: "Community & partners" },
   },
   fr: {
     nav: { app: "Appli", tech: "Technologie", cities: "Villes & partenaires", help: "Aide" },
@@ -34,6 +38,8 @@ export const more: Record<Lang, More> = {
       { key: "dock", name: "Votre vélo, dock fixe", unit: "par mois", d: "Une place réservée et sécurisée, avec recharge, dans le hub de votre quartier." },
     ],
     partnersStrip: "Construit avec",
+    home: { stepsTitle: "Comment ça marche", stepsLead: "Prendre, rouler, remettre. C'est tout.", stepsLink: "Voir toutes les étapes", pricesLink: "Voir tous les tarifs", faqLink: "Voir toutes les questions" },
+    foot: { riders: "Pour les cyclistes", partners: "Communauté & partenaires" },
   },
   en: {
     nav: { app: "App", tech: "Technology", cities: "Cities & partners", help: "Help" },
@@ -47,5 +53,7 @@ export const more: Record<Lang, More> = {
       { key: "dock", name: "Your own bike, fixed dock", unit: "per month", d: "A reserved, secure place with charging in the hub near you." },
     ],
     partnersStrip: "Built with",
+    home: { stepsTitle: "How it works", stepsLead: "Take it, ride it, put it back. That is all.", stepsLink: "See every step", pricesLink: "See all prices", faqLink: "See all questions" },
+    foot: { riders: "For riders", partners: "Community & partners" },
   },
 };

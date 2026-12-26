@@ -21,33 +21,36 @@ function InstagramIcon() {
 export function Footer() {
   const { t, x, m } = useT();
   const labels = { ...t.nav, ...m.nav };
+  const pick = (keys: readonly (typeof NAV)[number]["key"][]) =>
+    NAV.filter((item) => keys.includes(item.key)).map((item) => ({ to: item.to, label: labels[item.key] }));
+  const groups = [
+    { title: m.foot.riders, links: pick(["how", "pricing", "app", "help"]) },
+    { title: m.foot.partners, links: [...pick(["rangers", "cities", "tech"]), { to: "/about" as const, label: t.nav.about }] },
+  ];
   const linkClass = "text-primary-foreground/75 transition-colors hover:text-primary-foreground";
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className={`${container} grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1.2fr]`}>
+      <div className={`${container} grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1fr_1fr_1.1fr]`}>
         <div>
           <Logo onDark />
           <p className="mt-5 max-w-xs text-primary-foreground/75">{t.footer.tagline}</p>
         </div>
-        <div>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">
-            {t.footer.explore}
-          </h2>
-          <ul className="mt-4 space-y-2.5">
-            {NAV.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className={linkClass}>
-                  {labels[item.key]}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/about" className={linkClass}>
-                {t.nav.about}
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {groups.map((group) => (
+          <div key={group.title}>
+            <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">
+              {group.title}
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {group.links.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <div>
           <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-primary-foreground/60">
             {t.footer.contact}

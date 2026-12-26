@@ -7,6 +7,9 @@ import {
 import cargo from "@/assets/vion-cargobike.jpg.asset.json";
 import hero from "@/assets/vion-hub.jpg.asset.json";
 import ranger from "@/assets/vion-community-ranger.jpg.asset.json";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { help } from "@/content/help";
+import { PROVISIONAL, formatEuro } from "@/lib/fees";
 import { Ecosystem } from "@/components/site/Ecosystem";
 import { StoreBadges } from "@/components/site/StoreBadges";
 import { SectionHead, container, mailto } from "@/components/site/parts";
@@ -39,8 +42,12 @@ const appIcons = [BadgePercent, Ticket, Hand, Wallet, Navigation, PhoneCall];
 const safeIcons = [EyeOff, Siren, Globe];
 
 function Index() {
-  const { t, f, m } = useT();
+  const { t, f, m, lang } = useT();
   const h = t.home;
+  const steps = [0, 2, 4].flatMap((i) => t.how.steps[i] ?? []);
+  const plans = m.plans.slice(0, 3);
+  const faq = help[lang].sections[0];
+  const more = "inline-flex items-center gap-2 font-medium underline decoration-brand decoration-2 underline-offset-4 hover:text-foreground/70";
   const tiles = [
     { to: "/how-it-works", label: t.nav.how, Icon: RouteIcon },
     { to: "/pricing", label: t.nav.pricing, Icon: Euro },
@@ -93,6 +100,22 @@ function Index() {
           </Link>
         ))}
       </nav>
+
+      <section className={`${container} pb-20`}>
+        <SectionHead title={m.home.stepsTitle} lead={m.home.stepsLead} />
+        <ol className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.t} className="border-t-2 border-foreground pt-5">
+              <span className="font-display text-4xl font-semibold text-brand">{i + 1}</span>
+              <h3 className="mt-3 text-xl font-semibold">{s.t}</h3>
+              <p className="mt-2 text-muted-foreground">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <Link to="/how-it-works" className={`mt-8 ${more}`}>
+          {m.home.stepsLink} <ArrowRight className="size-4" />
+        </Link>
+      </section>
 
       <section className="border-y bg-card">
         <dl className={`${container} grid grid-cols-2 gap-x-6 gap-y-8 py-10 lg:grid-cols-4`}>
@@ -177,6 +200,30 @@ function Index() {
         </div>
       </section>
 
+      <section className="bg-secondary">
+        <div className={`${container} py-20 sm:py-24`}>
+          <SectionHead title={m.provTitle} lead={m.provNote} />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {plans.map((plan) => (
+              <article key={plan.key} className="rounded-3xl border bg-card p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <h3 className="text-xl font-semibold">{plan.name}</h3>
+                  <span className="shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium text-muted-foreground">
+                    {m.provBadge}
+                  </span>
+                </div>
+                <p className="mt-6 font-display text-5xl font-semibold">{formatEuro(PROVISIONAL[plan.key], lang)}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{plan.unit}</p>
+                <p className="mt-5 text-muted-foreground">{f(plan.d)}</p>
+              </article>
+            ))}
+          </div>
+          <Link to="/pricing" className={`mt-8 ${more}`}>
+            {m.home.pricesLink} <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </section>
+
       <section className="bg-primary text-primary-foreground">
         <div className={`${container} py-20 sm:py-24`}>
           <SectionHead title={h.safeTitle} lead={h.safeLead} light />
@@ -215,6 +262,23 @@ function Index() {
       </section>
 
       <Ecosystem />
+
+      {faq ? (
+        <section className={`${container} pt-20 sm:pt-24`}>
+          <SectionHead title={faq.title} />
+          <Accordion type="single" collapsible className="mt-8 max-w-3xl">
+            {faq.items.slice(0, 5).map((item) => (
+              <AccordionItem key={item.t} value={item.t}>
+                <AccordionTrigger className="text-left text-lg font-semibold">{item.t}</AccordionTrigger>
+                <AccordionContent className="text-base text-muted-foreground">{f(item.d)}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <Link to="/help" className={`mt-8 ${more}`}>
+            {m.home.faqLink} <ArrowRight className="size-4" />
+          </Link>
+        </section>
+      ) : null}
 
       <section className={`${container} py-20 sm:py-24`}>
         <div className="rounded-[2rem] bg-brand px-7 py-14 text-brand-foreground sm:px-14">
