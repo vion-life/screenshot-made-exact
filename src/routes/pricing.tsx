@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { RideCalculator } from "@/components/site/RideCalculator";
 import { PageHero, SectionHead, container } from "@/components/site/parts";
 import { PROVISIONAL, formatEuro, serviceFee } from "@/lib/fees";
 import { useT } from "@/lib/i18n";
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 function Pricing() {
-  const { t, m, f, lang } = useT();
+  const { t, m, b, f, lang } = useT();
   const p = t.pricing;
   const methods = [
     { ...p.wero, fee: serviceFee("wero"), best: true },
@@ -48,7 +49,16 @@ function Pricing() {
         </div>
       </section>
 
-      <section className={`${container} pb-20`}>
+      <section className="bg-secondary">
+        <div className={`${container} py-20`}>
+          <SectionHead title={b.calc.title} lead={b.calc.lead} />
+          <div className="mt-10">
+            <RideCalculator />
+          </div>
+        </div>
+      </section>
+
+      <section className={`${container} py-20`}>
         <SectionHead title={p.payTitle} />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {methods.map((m) => (

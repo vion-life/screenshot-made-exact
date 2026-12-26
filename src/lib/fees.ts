@@ -26,3 +26,27 @@ export const PROVISIONAL = {
   dock: 12, // per month
 } as const;
 export type PlanKey = "ebike" | "cargo" | "pass" | "social" | "dock";
+
+export type BikeKind = "ebike" | "cargo";
+export type RideInput = { bike: BikeKind; minutes: number; pass: boolean; method: PaymentMethod };
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Provisional ride cost. E-bike: per started half hour, capped per day; a monthly pass
+ * covers the first 30 minutes. Cargo bike: per started hour, capped per day; no pass benefit.
+ * The service fee applies only when there is something to pay.
+ */
+export function rideCost({ bike, minutes, pass, method }: RideInput): { ride: number; fee: number; total: number } {
+  const mins = Math.max(0, minutes);
+  let ride: number;
+  if (bike === "ebike") {
+    const billable = pass ? Math.max(0, mins - 30) : mins;
+    ride = Math.min(Math.ceil(billable / 30) * PROVISIONAL.ebike, PROVISIONAL.ebikeDay);
+  } else {
+    ride = Math.min(Math.ceil(mins / 60) * PROVISIONAL.cargo, PROVISIONAL.cargoDay);
+  }
+  ride = round2(ride);
+  const fee = ride > 0 ? serviceFee(method) : 0;
+  return { ride, fee, total: round2(ride + fee) };
+}

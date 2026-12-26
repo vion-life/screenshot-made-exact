@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
+import { build } from "@/content/build";
 import { en } from "@/content/en";
 import { extra } from "@/content/extra";
 import { more } from "@/content/more";
@@ -55,5 +56,5 @@ export function useT() {
     cargoDay: formatEuro(PROVISIONAL.cargoDay, lang),
   };
   const f = (text: string) => text.replace(/\{(\w+)\}/g, (match, key: string) => amounts[key] ?? match);
-  return { t: dicts[lang], x: extra[lang], m: more[lang], f, lang };
+  return { t: dicts[lang], x: extra[lang], m: more[lang], b: build[lang], f, lang };
 }

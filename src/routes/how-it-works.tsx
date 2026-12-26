@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PhoneCall } from "lucide-react";
 
+import { CornerDrawing, DockRow, RelocationTimeline } from "@/components/site/HubVisuals";
 import { Numbered, PageHero, SectionHead, container } from "@/components/site/parts";
 import { useT } from "@/lib/i18n";
 
@@ -55,20 +56,27 @@ function HowItWorks() {
       <section className={`${container} py-20`}>
         <SectionHead title={h.phasesTitle} lead={h.phasesLead} />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {h.phases.map((p) => (
+          {h.phases.map((p, i) => (
             <article key={p.t} className="rounded-3xl bg-forest p-8 text-forest-foreground">
               <span className="rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-foreground">{p.tag}</span>
               <h3 className="mt-6 text-2xl font-semibold">{p.t}</h3>
               <p className="mt-3 opacity-75">{p.d}</p>
+              <DockRow cargo={i === 0 ? 0 : 1} ebikes={i === 0 ? 4 : 2} />
             </article>
           ))}
+        </div>
+        <div className="mt-5">
+          <CornerDrawing />
         </div>
       </section>
 
       <section className="bg-secondary">
         <div className={`${container} py-20`}>
           <SectionHead title={h.leftTitle} lead={h.leftLead} />
-          <div className="mt-12">
+          <div className="mt-12 rounded-3xl border bg-card p-6 sm:p-8">
+            <RelocationTimeline />
+          </div>
+          <div className="mt-5">
             <Numbered items={h.left.map((l) => ({ t: l.t, d: f(l.d) }))} />
           </div>
         </div>
