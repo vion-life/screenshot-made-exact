@@ -1,8 +1,7 @@
 import type { Dict } from "./nl";
 
 export const en: Dict = {
-  nav: { home: "Home", how: "How it works", pricing: "Pricing", rangers: "Community Rangers", about: "About VION", cta: "Contact", menu: "Menu", language: "Language" },
-  mailSubject: "Question about VION",
+  nav: { home: "Home", how: "How it works", pricing: "Pricing", rangers: "Community Rangers", about: "About VION", menu: "Menu", language: "Language" },
   home: {
     badge: "Coming to Brussels",
     title: "The city, moving again.",
@@ -122,7 +121,7 @@ export const en: Dict = {
       { t: "Quick response", d: "Rangers live close by, so a bike is soon back in its place." },
     ],
     cta: "I want to be a Ranger",
-    note: "Online sign-up is not open yet. Send us an email and we will keep you posted.",
+    note: "Sign up as a Ranger. We will keep you posted.",
   },
   about: {
     title: "About VION",

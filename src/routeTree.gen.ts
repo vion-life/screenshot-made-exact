@@ -17,6 +17,7 @@ import { Route as HelpRouteImport } from './routes/help'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as RangersRouteImport } from './routes/rangers'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TechnologyRouteImport } from './routes/technology'
 
 const IndexRoute = IndexRouteImport.update({
@@ -59,6 +60,11 @@ const RangersRoute = RangersRouteImport.update({
   path: '/rangers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TechnologyRoute = TechnologyRouteImport.update({
   id: '/technology',
   path: '/technology',
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/rangers': typeof RangersRoute
+  '/signup': typeof SignupRoute
   '/technology': typeof TechnologyRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/rangers': typeof RangersRoute
+  '/signup': typeof SignupRoute
   '/technology': typeof TechnologyRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/pricing': typeof PricingRoute
   '/rangers': typeof RangersRoute
+  '/signup': typeof SignupRoute
   '/technology': typeof TechnologyRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/rangers'
+    | '/signup'
     | '/technology'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/rangers'
+    | '/signup'
     | '/technology'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/pricing'
     | '/rangers'
+    | '/signup'
     | '/technology'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   PricingRoute: typeof PricingRoute
   RangersRoute: typeof RangersRoute
+  SignupRoute: typeof SignupRoute
   TechnologyRoute: typeof TechnologyRoute
 }
 
@@ -205,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RangersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/technology': {
       id: '/technology'
       path: '/technology'
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   PricingRoute: PricingRoute,
   RangersRoute: RangersRoute,
+  SignupRoute: SignupRoute,
   TechnologyRoute: TechnologyRoute,
 }
 export const routeTree = rootRouteImport

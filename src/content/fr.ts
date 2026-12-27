@@ -1,8 +1,7 @@
 import type { Dict } from "./nl";
 
 export const fr: Dict = {
-  nav: { home: "Accueil", how: "Comment ça marche", pricing: "Tarifs", rangers: "Community Rangers", about: "À propos", cta: "Contact", menu: "Menu", language: "Langue" },
-  mailSubject: "Question sur VION",
+  nav: { home: "Accueil", how: "Comment ça marche", pricing: "Tarifs", rangers: "Community Rangers", about: "À propos", menu: "Menu", language: "Langue" },
   home: {
     badge: "En préparation pour Bruxelles",
     title: "La ville, de nouveau en mouvement.",
@@ -122,7 +121,7 @@ export const fr: Dict = {
       { t: "Une réaction rapide", d: "Les Rangers habitent tout près : un vélo retrouve vite sa place." },
     ],
     cta: "Je veux devenir Ranger",
-    note: "L'inscription en ligne n'est pas encore ouverte. Envoyez-nous un e-mail et nous vous tiendrons au courant.",
+    note: "Inscrivez-vous comme Ranger. Nous vous tiendrons au courant.",
   },
   about: {
     title: "À propos de VION",

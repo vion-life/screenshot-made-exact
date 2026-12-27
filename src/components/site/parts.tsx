@@ -1,12 +1,6 @@
 import type { ReactNode } from "react";
 
-import { LINKS } from "@/lib/links";
-
 export const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
-
-export function mailto(subject: string) {
-  return `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}`;
-}
 
 export function PageHero({ title, lead, children }: { title: string; lead: string; children?: ReactNode }) {
   return (

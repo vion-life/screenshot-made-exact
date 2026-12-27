@@ -1,7 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ContentPage } from "@/components/site/ContentPage";
 import { Ecosystem } from "@/components/site/Ecosystem";
+import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n";
 import { cities } from "@/content/cities";
 
 export const Route = createFileRoute("/cities")({
@@ -19,8 +21,16 @@ export const Route = createFileRoute("/cities")({
 });
 
 function Page() {
+  const { s } = useT();
   return (
-    <ContentPage pages={cities}>
+    <ContentPage
+      pages={cities}
+      heroExtra={
+        <Button asChild size="xl" variant="brand">
+          <Link to="/signup" search={{ kind: "city" }}>{s.cityCta}</Link>
+        </Button>
+      }
+    >
       <Ecosystem />
     </ContentPage>
   );

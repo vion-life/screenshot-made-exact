@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
 import rangerImg from "@/assets/vion-community-ranger.jpg.asset.json";
-import { Numbered, PageHero, SectionHead, container, mailto } from "@/components/site/parts";
+import { Numbered, PageHero, SectionHead, container } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { RANGER_FEE_EUR, formatEuro } from "@/lib/fees";
 import { useT } from "@/lib/i18n";
@@ -69,7 +69,7 @@ function Rangers() {
         <div className="rounded-[2rem] bg-forest px-7 py-12 text-forest-foreground sm:px-12">
           <p className="max-w-xl text-lg opacity-80">{r.note}</p>
           <Button asChild size="xl" variant="brand" className="mt-6">
-            <a href={mailto(r.cta)}>{r.cta}</a>
+            <Link to="/signup" search={{ kind: "ranger" }}>{r.cta}</Link>
           </Button>
         </div>
       </section>

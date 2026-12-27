@@ -6,6 +6,7 @@ import { extra } from "@/content/extra";
 import { more } from "@/content/more";
 import { fr } from "@/content/fr";
 import { nl, type Dict } from "@/content/nl";
+import { signup } from "@/content/signup";
 import { CARD_SERVICE_FEE_EUR, PROVISIONAL, RANGER_FEE_EUR, WERO_FEE_EUR, formatEuro } from "@/lib/fees";
 
 export type Lang = "nl" | "fr" | "en";
@@ -56,5 +57,5 @@ export function useT() {
     cargoDay: formatEuro(PROVISIONAL.cargoDay, lang),
   };
   const f = (text: string) => text.replace(/\{(\w+)\}/g, (match, key: string) => amounts[key] ?? match);
-  return { t: dicts[lang], x: extra[lang], m: more[lang], b: build[lang], f, lang };
+  return { t: dicts[lang], x: extra[lang], m: more[lang], b: build[lang], s: signup[lang], f, lang };
 }

@@ -19,13 +19,13 @@ function InstagramIcon() {
 }
 
 export function Footer() {
-  const { t, x, m } = useT();
+  const { t, x, m, s } = useT();
   const labels = { ...t.nav, ...m.nav };
   const pick = (keys: readonly (typeof NAV)[number]["key"][]) =>
     NAV.filter((item) => keys.includes(item.key)).map((item) => ({ to: item.to, label: labels[item.key] }));
   const groups = [
     { title: m.foot.riders, links: pick(["how", "pricing", "app", "help"]) },
-    { title: m.foot.partners, links: [...pick(["rangers", "cities", "tech"]), { to: "/about" as const, label: t.nav.about }] },
+    { title: m.foot.partners, links: [...pick(["rangers", "cities", "tech"]), { to: "/about" as const, label: t.nav.about }, { to: "/signup" as const, label: s.nav }] },
   ];
   const linkClass = "text-primary-foreground/75 transition-colors hover:text-primary-foreground";
   return (

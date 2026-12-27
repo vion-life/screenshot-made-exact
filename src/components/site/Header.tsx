@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { LANGS, useLang, useT } from "@/lib/i18n";
 
 import { Logo } from "./Logo";
-import { container, mailto } from "./parts";
+import { container } from "./parts";
 
 export const NAV = [
   { to: "/how-it-works", key: "how" },
@@ -41,7 +41,7 @@ function LangSwitch() {
 }
 
 export function Header() {
-  const { t, m } = useT();
+  const { t, m, s } = useT();
   const labels = { ...t.nav, ...m.nav };
   const [open, setOpen] = useState(false);
   return (
@@ -65,7 +65,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <LangSwitch />
           <Button asChild variant="brand" className="hidden rounded-full sm:inline-flex">
-            <a href={mailto(t.mailSubject)}>{t.nav.cta}</a>
+            <Link to="/signup">{s.nav}</Link>
           </Button>
           <Button
             variant="ghost"
@@ -91,9 +91,9 @@ export function Header() {
               {labels[item.key]}
             </Link>
           ))}
-          <a href={mailto(t.mailSubject)} className="rounded-lg px-2 py-2.5 font-medium hover:bg-accent sm:hidden">
-            {t.nav.cta}
-          </a>
+          <Link to="/signup" onClick={() => setOpen(false)} className="rounded-lg px-2 py-2.5 font-medium hover:bg-accent sm:hidden">
+            {s.nav}
+          </Link>
         </nav>
       ) : null}
     </header>

@@ -1,8 +1,7 @@
 type Item = { t: string; d: string };
 
 export type Dict = {
-  nav: { home: string; how: string; pricing: string; rangers: string; about: string; cta: string; menu: string; language: string };
-  mailSubject: string;
+  nav: { home: string; how: string; pricing: string; rangers: string; about: string; menu: string; language: string };
   home: {
     badge: string; title: string; lead: string; cta1: string; cta2: string;
     stats: { v: string; l: string }[];
@@ -41,8 +40,7 @@ export type Dict = {
 };
 
 export const nl: Dict = {
-  nav: { home: "Home", how: "Hoe het werkt", pricing: "Tarieven", rangers: "Community Rangers", about: "Over VION", cta: "Contact", menu: "Menu", language: "Taal" },
-  mailSubject: "Vraag over VION",
+  nav: { home: "Home", how: "Hoe het werkt", pricing: "Tarieven", rangers: "Community Rangers", about: "Over VION", menu: "Menu", language: "Taal" },
   home: {
     badge: "In voorbereiding voor Brussel",
     title: "De stad, weer in beweging.",
@@ -162,7 +160,7 @@ export const nl: Dict = {
       { t: "Snelle reactie", d: "Omdat Rangers dichtbij wonen, staat een fiets snel weer op zijn plek." },
     ],
     cta: "Ik wil Ranger worden",
-    note: "Aanmelden kan nog niet online. Stuur ons een e-mail en we houden je op de hoogte.",
+    note: "Schrijf je in als Ranger. We houden je op de hoogte.",
   },
   about: {
     title: "Over VION",

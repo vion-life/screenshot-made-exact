@@ -12,7 +12,7 @@ import { help } from "@/content/help";
 import { PROVISIONAL, formatEuro } from "@/lib/fees";
 import { Ecosystem } from "@/components/site/Ecosystem";
 import { StoreBadges } from "@/components/site/StoreBadges";
-import { SectionHead, container, mailto } from "@/components/site/parts";
+import { SectionHead, container } from "@/components/site/parts";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/lib/i18n";
 
@@ -42,7 +42,7 @@ const appIcons = [BadgePercent, Ticket, Hand, Wallet, Navigation, PhoneCall];
 const safeIcons = [EyeOff, Siren, Globe];
 
 function Index() {
-  const { t, f, m, lang } = useT();
+  const { t, f, m, s, lang } = useT();
   const h = t.home;
   const steps = [0, 2, 4].flatMap((i) => t.how.steps[i] ?? []);
   const plans = m.plans.slice(0, 3);
@@ -285,7 +285,7 @@ function Index() {
           <h2 className="max-w-2xl text-3xl font-semibold sm:text-5xl">{h.ctaTitle}</h2>
           <p className="mt-4 max-w-xl text-lg opacity-80">{h.ctaLead}</p>
           <Button asChild size="xl" className="mt-8">
-            <a href={mailto(t.mailSubject)}>{t.nav.cta}</a>
+            <Link to="/signup">{s.nav}</Link>
           </Button>
         </div>
       </section>
